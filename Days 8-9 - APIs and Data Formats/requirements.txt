@@ -1,0 +1,31 @@
+# API Requests and Data Formats - Requirements
+# Days 8-9 Learning Project
+
+# HTTP library for making API requests
+requests==2.31.0
+
+# Environment variables management
+python-dotenv==1.0.0
+
+# Optional: For more advanced HTTP features
+# urllib3==2.1.0
+
+# Optional: For async API requests (advanced)
+# aiohttp==3.9.1
+
+# Optional: For better response parsing
+# xmltodict==0.13.0  # Convert XML to dict easily
+
+# Optional: For API testing
+# responses==0.24.1  # Mock API responses
+
+# Optional: For rate limiting
+# ratelimit==2.2.1
+
+# Optional: For retry logic (alternative to manual implementation)
+# tenacity==8.2.3
+
+# Development dependencies (optional)
+# pytest==7.4.3  # For testing
+# black==23.12.0  # Code formatting
+# mypy==1.7.1  # Type checking

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog>
+    <store name="Tech Store" location="Mall">
+        <products>
+            <product id="P001">
+                <name>Laptop</name>
+                <brand>TechBrand</brand>
+                <price currency="USD">999.99</price>
+                <stock>15</stock>
+                <categories>
+                    <category>Electronics</category>
+                    <category>Computers</category>
+                </categories>
+            </product>
+            <product id="P002">
+                <name>Smartphone</name>
+                <brand>PhoneCorp</brand>
+                <price currency="USD">699.99</price>
+                <stock>25</stock>
+                <categories>
+                    <category>Electronics</category>
+                    <category>Mobile</category>
+                </categories>
+            </product>
+            <product id="P003">
+                <name>Headphones</name>
+                <brand>AudioTech</brand>
+                <price currency="USD">149.99</price>
+                <stock>50</stock>
+                <categories>
+                    <category>Electronics</category>
+                    <category>Audio</category>
+                </categories>
+            </product>
+        </products>
+    </store>
+</catalog>

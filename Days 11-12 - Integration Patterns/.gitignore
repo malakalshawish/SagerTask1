@@ -1,0 +1,78 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+*.env
+!.env.example
+
+# Log files
+*.log
+sample_logs/*.log
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Cron jobs
+*.pid
+*.lock
+
+# Async cache
+.aiohttp_cache/
+
+# Generated data
+data/
+output/
+downloads/
+temp/
+tmp/
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Scheduling
+scheduler.db
+jobs.db

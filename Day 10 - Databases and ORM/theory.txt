@@ -1,0 +1,152 @@
+ORM — Object Relational Mapping                                                                                                    
+                                                                                                                                     
+  It's a way to talk to a database using Python objects instead of writing raw SQL.                                                  
+                                                                                                                                     
+  ---                                                                                                                                
+  Without ORM (raw SQL)                                                                                                              
+                                                                                                                                     
+  cursor.execute("INSERT INTO users (name, age) VALUES ('Alice', 25)")
+  cursor.execute("SELECT * FROM users WHERE age > 20")
+
+  You write SQL strings manually.
+
+  ---
+  With ORM (e.g. SQLAlchemy)
+
+  # Define a class that maps to a database table
+  class User(Base):
+      __tablename__ = 'users'
+      name = Column(String)
+      age = Column(Integer)
+
+  # Create a user — no SQL needed
+  new_user = User(name="Alice", age=25)
+  session.add(new_user)
+
+  # Query — still no SQL
+  young_users = session.query(User).filter(User.age > 20).all()
+
+  You work with Python objects and the ORM translates it to SQL behind the scenes.
+
+  ---
+  The mapping
+
+  That's what the name means — it maps between two worlds:
+
+  ┌─────────────────────────────────┬───────────────────────────────┐
+  │         Python (Object)         │     Database (Relational)     │
+  ├─────────────────────────────────┼───────────────────────────────┤
+  │ Class User                      │ Table users                   │
+  ├─────────────────────────────────┼───────────────────────────────┤
+  │ Attribute user.name             │ Column name                   │
+  ├─────────────────────────────────┼───────────────────────────────┤
+  │ Instance User(name="Alice")     │ Row in the table              │
+  ├─────────────────────────────────┼───────────────────────────────┤
+  │ session.add(user)               │ INSERT INTO users ...         │
+  ├─────────────────────────────────┼───────────────────────────────┤
+  │ session.query(User).filter(...) │ SELECT * FROM users WHERE ... │
+  └─────────────────────────────────┴───────────────────────────────┘
+
+  ---
+  Why use it?
+
+  - You write Python, not SQL — stays in one language
+  - Cleaner code — objects are easier to work with than raw query strings
+  - Database-agnostic — switch from SQLite to PostgreSQL without rewriting queries
+  - Safer — prevents SQL injection by default (no string concatenation)
+
+  Why some people skip it?
+
+  - Complex queries can be harder to express through an ORM than just writing SQL
+  - Performance — the ORM adds a layer, which can be slightly slower
+  - Learning curve — you need to learn the ORM's way of doing things
+
+  ---
+  TL;DR
+
+  ORM = your database tables become Python classes, rows become objects, and you never have to write SQL yourself. The ORM handles
+  the translation.
+
+
+Two different "cursors"                                                                                                          
+                                                                                                                                     
+  Cursor in pagination (what we just discussed)                                                                                      
+
+  A token/bookmark that tracks your position in a dataset so you can fetch the next page.
+
+  GET /api/posts?cursor=eyJpZCI6MTB9&limit=10
+
+  "Give me the next 10 results after this marker."
+
+  ---
+  Cursor in databases (what you're seeing now)
+
+  A database cursor is an object that lets you talk to the database. It's the middleman that sends your SQL commands and brings back
+  results.
+
+  cursor = connection.cursor()       # create the middleman
+  cursor.execute("SELECT * FROM users")  # tell it what to ask the database
+  results = cursor.fetchall()        # get the results back
+
+  Think of it like this:
+
+  ┌────────────────────┬─────────────────────────────────────────────────────────────────────────────┬────────────────────────┐
+  │        You         │                                   Cursor                                    │        Database        │
+  ├────────────────────┼─────────────────────────────────────────────────────────────────────────────┼────────────────────────┤
+  │ "Get me all users" │ Translates that into SQL, sends it to the database, brings back the results │ Stores the actual data │
+  └────────────────────┴─────────────────────────────────────────────────────────────────────────────┴────────────────────────┘
+
+  It's called a "cursor" because historically it points to a position in the result set — like a cursor on a screen points to where
+  you are. You can move through rows one by one with fetchone(), or grab them all with fetchall().
+
+  ---
+  Why the same name?
+
+  Both concepts share the same core idea: a pointer that tracks your current position in a set of data. But in practice:
+
+  - API cursor = a string token you send in a URL
+  - Database cursor = a Python object you call methods on
+
+  Completely different things. Same name. Just one of those unfortunate overlaps in terminology.
+
+
+PRAGMA statements:
+Regular SQL (SELECT, INSERT, etc.) is for working with your data.
+
+PRAGMA is for working with the database itself — its configuration, structure, and behavior. Other databases (PostgreSQL, MySQL)
+handle this differently with their own system commands. SQLite bundles it all under PRAGMA.
+
+
+  ┌────────────────────────┬──────────────────────────────────────────────────────────────────────────────────────┐
+  │         PRAGMA         │                                     What it does                                     │
+  ├────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────┤
+  │ table_info(table_name) │ Lists all columns, their types, and defaults — like describing a table               │
+  ├────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────┤
+  │ foreign_keys = ON      │ Turns on foreign key checks (SQLite has them off by default, which surprises people) │
+  ├────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────┤
+  │ journal_mode           │ Controls how SQLite handles crashes mid-write                                        │
+  ├────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────┤
+  │ database_list          │ Shows what database files are connected                                              │
+  └────────────────────────┴──────────────────────────────────────────────────────────────────────────────────────┘
+
+
+Common ports:
+
+  ┌─────────────┬───────────────────────────────────────────┐
+  │    Port     │                  Used by                  │
+  ├─────────────┼───────────────────────────────────────────┤
+  │ 80          │ HTTP (websites, unencrypted)              │
+  ├─────────────┼───────────────────────────────────────────┤
+  │ 443         │ HTTPS (websites, encrypted)               │
+  ├─────────────┼───────────────────────────────────────────┤
+  │ 5432        │ PostgreSQL                                │
+  ├─────────────┼───────────────────────────────────────────┤
+  │ 3306        │ MySQL                                     │
+  ├─────────────┼───────────────────────────────────────────┤
+  │ 27017       │ MongoDB                                   │
+  ├─────────────┼───────────────────────────────────────────┤
+  │ 6379        │ Redis                                     │
+  ├─────────────┼───────────────────────────────────────────┤
+  │ 8000 / 8080 │ Development servers (Flask, Django, etc.) │
+  └─────────────┴───────────────────────────────────────────┘
+

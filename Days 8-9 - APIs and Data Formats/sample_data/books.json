@@ -1,0 +1,35 @@
+{
+  "library": {
+    "name": "City Library",
+    "location": "Downtown",
+    "books": [
+      {
+        "id": 1,
+        "title": "Python Programming",
+        "author": "John Smith",
+        "year": 2023,
+        "isbn": "978-0-123456-78-9",
+        "available": true,
+        "genres": ["Programming", "Technology"]
+      },
+      {
+        "id": 2,
+        "title": "Data Science Basics",
+        "author": "Jane Doe",
+        "year": 2022,
+        "isbn": "978-0-987654-32-1",
+        "available": false,
+        "genres": ["Data Science", "Statistics"]
+      },
+      {
+        "id": 3,
+        "title": "Web Development",
+        "author": "Mike Johnson",
+        "year": 2024,
+        "isbn": "978-0-111222-33-4",
+        "available": true,
+        "genres": ["Web", "Technology"]
+      }
+    ]
+  }
+}

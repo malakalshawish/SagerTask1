@@ -1,0 +1,260 @@
+Markup languages
+text-encoding systems that use tags or codes to define structure, formatting 
+and layout of a document 
+
+JSON is javascript object notation, it's a standard data interchange format 
+JSON object contains data as key/value pair
+keys are strings, values are json types
+
+XML is a markup language  which is designed to store data.
+can define markup elements and generate customized markup language
+it is represented as a tree
+ElementTree represents the whole xml document as a tree
+Element represents a single node in the tree
+
+HTML vs XML
+XML carries data, and focuses on what data is
+HTML displays data, focuses on how data looks
+XML tags are not predefined, HTML tags are
+XML is extensible 
+
+XML tags are user-defined labels that describe the meaning and structure of data
+Tags come in pairs: opening tag <tagname> and closing tag </tagname>
+Tags are case-sensitive
+Tags can contain attributes for additional information
+Example: <person age="30">John</person>
+Tags form the hierarchical structure of XML documents
+
+HTTP:
+Communication is done between requests and responses 
+client sends http request to the web
+web server receives request 
+server runs an app to process the request
+server returns http response to browser 
+client receives response 
+
+The browser requests an HTML page. The server returns an HTML file.
+The browser requests a style sheet. The server returns a CSS file.
+The browser requests an JPG image. The server returns a JPG file.
+The browser requests JavaScript code. The server returns a JS file
+The browser requests data. The server returns data (in XML or JSON).
+
+Methods:
+GET: read/retrieve data from a web server
+HEAD: asks for a response similar to GET, but without a response body
+OPTIONS: describe communication options for a target resource 
+TRACE: diagnostics, debugging or testing the path to a server 
+PUT: modify data on server
+DELETE: delete data on server at a specified location 
+POST: to send data to server
+PATCH: modifies part of the data 
+
+Status codes:
+100-199 -> informational responses
+200-299 -> successful responses
+300-399 -> redirection messages 
+400-499 -> client error responses
+500-599 -> server error responses 
+
+Headers
+metadata fields that provide additional context and instructions about comm between client and server 
+General header: applied on request and response headers without affecting db body
+Request header: contains info about the fetched request by client 
+Response header: type of header that contains the location of the source that has been requested by client
+Entity header: contains info about body of resources like MIME type and content 
+MIME: multipurpose internet mail extension, standard string sent along with files indicating file's format and content type 
+mimeType: describes the nature and format of a file or data across various systems 
+ContentType: includes MimeType and additional parameters such as character encoding 
+
+
+XHR-XML http request 
+xhr is a javascript object used to transfer data between browser and server
+xhr used to request and receive data for the purpose of modifying a web page
+
+Think of pagination styles as different ways of telling a waiter which part of a very long menu you want to see.
+                                                                                                                                     
+  ---             
+  1. Page Number                                                                                                                     
+                                                                                                                                     
+  "Show me page 3."
+
+  The simplest approach. You just say which page you want.
+
+  GET /api/products?page=3&per_page=10
+
+  This gives you items 21–30 (page 3, with 10 items per page).
+
+  Real-world analogy: A book. You flip to "page 3" and you know exactly what's there.
+
+  ---
+  2. Offset & Limit
+
+  "Skip the first 20 items, then give me 10."
+
+  Instead of page numbers, you say how many to skip (offset) and how many to return (limit).
+
+  GET /api/products?offset=20&limit=10
+
+  This also gives you items 21–30, just expressed differently.
+
+  Real-world analogy: Standing in a line. "Skip the first 20 people, then give me the next 10."
+
+  ---
+  3. Cursor-Based
+
+  "Give me the next 10 items after this specific marker."
+
+  The API gives you a cursor (a token/ID that points to a specific item). You send it back to get the next batch.
+
+  # First request
+  GET /api/posts?limit=10
+
+  # Response includes: "next_cursor": "eyJpZCI6MTB9"
+
+  # Second request — use the cursor to get the next batch
+  GET /api/posts?limit=10&cursor=eyJpZCI6MTB9
+
+  Real-world analogy: A bookmark. You don't know the page number, but the bookmark tells you exactly where you left off.
+
+  ---
+  Key Differences
+
+  ┌─────────────────────────────┬──────────────────────────────┬──────────────────────────────────┬──────────────────────────────┐
+  │                             │         Page Number          │          Offset & Limit          │            Cursor            │
+  ├─────────────────────────────┼──────────────────────────────┼──────────────────────────────────┼──────────────────────────────┤
+  │ How you navigate            │ "Give me page X"             │ "Skip X, give me Y"              │ "Continue from this marker"  │
+  ├─────────────────────────────┼──────────────────────────────┼──────────────────────────────────┼──────────────────────────────┤
+  │ Can jump to any page?       │ Yes                          │ Yes                              │ No — you go forward one step │
+  │                             │                              │                                  │  at a time                   │
+  ├─────────────────────────────┼──────────────────────────────┼──────────────────────────────────┼──────────────────────────────┤
+  │ Speed with huge data        │ Slows down                   │ Slows down (skipping millions is │ Stays fast                   │
+  │                             │                              │  expensive)                      │                              │
+  ├─────────────────────────────┼──────────────────────────────┼──────────────────────────────────┼──────────────────────────────┤
+  │ What if data changes        │ You might see duplicates or  │ Same problem                     │ Handles it well — the cursor │
+  │ mid-browsing?               │ miss items                   │                                  │  is stable                   │
+  ├─────────────────────────────┼──────────────────────────────┼──────────────────────────────────┼──────────────────────────────┤
+  │ Simplicity                  │ Very simple                  │ Simple                           │ More complex                 │
+  └─────────────────────────────┴──────────────────────────────┴──────────────────────────────────┴──────────────────────────────┘
+
+  ---
+  When is each one used?
+
+  - Page Number — Simple apps, admin dashboards, small datasets. Example: a blog with 50 posts.
+  - Offset & Limit — Database-driven apps, SQL-friendly backends. Example: an e-commerce product listing.
+  - Cursor — Large, real-time, constantly changing data. Example: Twitter/X timeline, Instagram feed, chat messages.
+
+  ---
+  The core tradeoff
+
+  Page & Offset are easy to understand and let you jump around, but they break down with large or frequently changing data.
+
+  Cursor is harder to implement but handles scale and real-time data much better — that's why most major social media APIs use it.
+
+                                                                                         
+⏺ Link Header Pagination                                                                                                             
+                                                                                                                                     
+  The idea                                                                                                                           
+                                                                                                                                     
+  Instead of putting pagination info in the response body, the API puts it in the HTTP headers.                                      
+                                                                                                                                     
+  The server sends a special Link header that contains URLs for the next page, previous page, first page, and last page.             
+
+  ---
+  What it looks like
+
+  You make a request:
+
+  GET /api/repos?per_page=10
+
+  The response body contains just the data (10 repos). But the response headers include:
+
+  Link: <https://api.example.com/repos?page=2&per_page=10>; rel="next",
+        <https://api.example.com/repos?page=5&per_page=10>; rel="last",
+        <https://api.example.com/repos?page=1&per_page=10>; rel="first"
+
+  Each link has a rel (relationship) that tells you what it is:
+
+  ┌───────┬──────────────────────────────┐
+  │  rel  │           Meaning            │
+  ├───────┼──────────────────────────────┤
+  │ next  │ The next page of results     │
+  ├───────┼──────────────────────────────┤
+  │ prev  │ The previous page of results │
+  ├───────┼──────────────────────────────┤
+  │ first │ The first page               │
+  ├───────┼──────────────────────────────┤
+  │ last  │ The last page                │
+  └───────┴──────────────────────────────┘
+
+  To get the next page, you just follow the next URL.
+
+  ---
+  Real-world analogy
+
+  Imagine ordering food and the receipt says:
+
+  "For the next part of your order, go to this counter. For the previous part, go to that counter."
+
+  You don't need to figure out page numbers — the server tells you exactly where to go.
+
+  ---
+  Who uses this?
+
+  GitHub's API is the most well-known example.
+
+  GET https://api.github.com/users/octocat/repos?per_page=5
+
+  The response headers will include something like:
+
+  Link: <https://api.github.com/users/octocat/repos?per_page=5&page=2>; rel="next",
+        <https://api.github.com/users/octocat/repos?per_page=5&page=4>; rel="last"
+
+  ---
+  How you parse it in Python
+
+  import requests
+
+  response = requests.get("https://api.github.com/users/octocat/repos?per_page=5")
+
+  # requests parses the Link header for you
+  next_url = response.links.get("next", {}).get("url")
+
+  if next_url:
+      next_response = requests.get(next_url)
+
+  The requests library has built-in support for this — response.links gives you a dictionary of the parsed links.
+
+  ---
+  How it compares to the others
+
+  ┌─────────────────────────────────┬───────────────────┬───────────────────┬───────────────────┬──────────────────────────────┐
+  │                                 │    Page Number    │      Offset       │      Cursor       │         Link Header          │
+  ├─────────────────────────────────┼───────────────────┼───────────────────┼───────────────────┼──────────────────────────────┤
+  │ Pagination info lives in        │ Body / query      │ Body / query      │ Body / query      │ HTTP headers                 │
+  │                                 │ params            │ params            │ params            │                              │
+  ├─────────────────────────────────┼───────────────────┼───────────────────┼───────────────────┼──────────────────────────────┤
+  │ Client needs to build URLs?     │ Yes               │ Yes               │ Partially         │ No — server gives you the    │
+  │                                 │                   │                   │                   │ URLs                         │
+  ├─────────────────────────────────┼───────────────────┼───────────────────┼───────────────────┼──────────────────────────────┤
+  │ Can jump to any page?           │ Yes               │ Yes               │ No                │ Only if first/last are       │
+  │                                 │                   │                   │                   │ provided                     │
+  ├─────────────────────────────────┼───────────────────┼───────────────────┼───────────────────┼──────────────────────────────┤
+  │ Keeps data and pagination       │ No                │ No                │ No                │ Yes                          │
+  │ separate?                       │                   │                   │                   │                              │
+  └─────────────────────────────────┴───────────────────┴───────────────────┴───────────────────┴──────────────────────────────┘
+
+  ---
+  Why it exists
+
+  The key philosophy is separation of concerns:
+  - The body is purely your data — no pagination metadata mixed in
+  - The headers handle navigation
+
+  This follows a REST principle called HATEOAS (Hypermedia as the Engine of Application State) — a fancy way of saying "the server
+  tells the client what it can do next" instead of the client having to figure it out.
+
+  ---
+  TL;DR
+
+  Link Header pagination = the server says "here's your data, and here are the exact URLs to get more." Clean, simple, and keeps
+  pagination logic out of your data.

@@ -1,0 +1,54 @@
+A module us a simple python file that contains collections of functions and global variables 
+A package is a simple directory having collections of modules
+A library is a collection of related functionalities of codes that allows performing tasks without writing code
+
+
+
+os.environ is a dictionary-like object that provides access to the environment variables of the operating system.
+By using os.environ.get("VAR_NAME", default_value), we can read the value of an environment variable "VAR_NAME". 
+If the variable is not set, it will return the specified default value instead. 
+This allows us to configure our application through environment variables, which is a common practice for managing configuration in a flexible and secure way, 
+especially in different deployment environments (development, staging, production).
+
+Using a dataclass for configuration provides a clear and structured way to define the expected configuration parameters and their types.
+It also allows for easy instantiation and immutability (with frozen=True), which can help prevent accidental changes to the configuration after it's loaded. 
+This approach enhances code readability and maintainability by grouping related configuration settings together in a single, well-defined object.
+
+__init__.py tells python that this is a python package
+the presence of the file is what matters.
+
+A logging handler is a component of the logging system that determines where log messages are sent.
+In this case, StreamHandler sends log messages to the console (standard output).
+
+OS module offers functions like: 
+    - File and Directory management 
+    - Env variables 
+    - Process management 
+    - Platform abstraction 
+
+SYS module provides access to system-specific parameters, functions and variables:
+    - CLI arguments 
+    - Program termination 
+    - I/O streams 
+    - Interpreter info
+    - Module search path
+
+JSON offers functions for handling data:
+    - Working with strings 
+    - Working with files
+
+datetime supplies core classes:
+    - date
+    - time
+    - datetime 
+    - timedelta
+    - tzinfo
+
+logging operates on a hierarchy of components:
+    - loggers
+    - handlers
+    - filters
+    - formatters
+    - DEBUG/info
+    - WARNING/ERROR/CRITICAL
+

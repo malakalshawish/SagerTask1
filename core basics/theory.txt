@@ -1,0 +1,43 @@
+#Theory:
+
+#Python Data types:
+    #1. Numeric:
+        #Intergers: represented by int class, +ve/-ve whole numbers.
+        #Float: represented by float class, +ve/-ve decimal numbers.
+        #Complex: represented by complex class, numbers with real and imaginary parts.
+    #2. Sequence: an ordered collection of items, can be of similar or different data types.
+        #String: represented by str class, a sequence of characters.
+        #List: represented by list class, a mutable ordered collection of items.
+        #Tuple: represented by tuple class, an immutable ordered collection of items. Cannot be modified after creation.
+    #3. Boolean: represented by bool class, can have only two values: True or False.
+    #4. Set: represented by set class, an unordered collection of unique items.
+    #5. Dictionary: represented by dict class, a collection of key-value pairs, where each key is unique and maps to a value.
+
+#Python Operators:
+    #1. Arithmetic Operators: +, -, *, /, // (floor division), % (modulus), ** (exponentiation).
+    #2. Comparison Operators: ==, !=, >, <, >=, <=.
+    #3. Logical Operators: and, or, not.
+    #4. Assignment Operators: =, +=, -=, *=, /=, //=, %=, **=.
+    #5. Bitwise Operators: &, |, ^ (XOR), ~ (NOT), << (left shift), >> (right shift).
+    
+#f-strings in Python:
+    #To directly embed expressions inside string literals, using curly braces {}.
+    
+#Input and Output in Python:
+    #input() function: used to take user input from the console. It returns a string.
+    #print() function: used to display output to the console. It can take multiple arguments 
+    #and can be formatted using f-strings or other string formatting methods.
+    
+#Conditionals in Python:
+    #if statement: used to execute a block of code if a specified condition is true.
+    #elif statement: used to specify a new condition to test if the previous condition is false.
+    #else statement: used to execute a block of code if all previous conditions are false.
+    #Nested conditionals: conditionals can be nested inside other conditionals to create more complex logic.
+    
+#Loops in Python:
+    #for loop: used to iterate over a sequence (like a list, tuple, or string) or other iterable object.
+    #while loop: used to execute a block of code as long as a specified condition is true.
+    #break statement: used to exit a loop prematurely when a certain condition is met.
+    #continue statement: used to skip the current iteration of a loop and move to the next iteration.
+    #else statement with loops: can be used to execute a block of code after the loop finishes, but only if the loop was not terminated by a break statement
+    

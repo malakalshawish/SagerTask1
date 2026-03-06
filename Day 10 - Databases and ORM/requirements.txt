@@ -1,0 +1,25 @@
+# Day 10 - Databases & ORM
+# Python Packages for Database Operations
+
+# Database Drivers
+# ================
+# sqlite3 is built-in, no need to install
+
+# PostgreSQL driver (optional - uncomment if using PostgreSQL)
+# psycopg2-binary==2.9.9
+
+# ORM - SQLAlchemy
+# ================
+sqlalchemy==2.0.23           # ORM and SQL toolkit
+alembic==1.13.0              # Database migrations
+
+# Utilities
+# =========
+python-dotenv==1.0.0         # Environment variables
+tabulate==0.9.0              # Pretty table printing
+
+# Optional: Other database drivers
+# =================================
+# mysql-connector-python==8.2.0  # MySQL
+# pymongo==4.6.0                 # MongoDB
+# redis==5.0.1                   # Redis

@@ -1,0 +1,19 @@
+Log Summary Report
+==================
+
+Total lines: 7
+
+Level counts:
+  INFO: 3
+  WARN: 2
+  ERROR: 2
+
+Top words:
+  2026-02-23: 7
+  INFO: 3
+  connection: 3
+  WARN: 2
+  ERROR: 2
+  Database: 2
+  failed: 2
+  10:01:00: 1

@@ -1,0 +1,62 @@
+DATA FLOW:
+
+1. main.py runs
+   ↓
+2. api_client.py fetches RAW data from API
+   → Returns: {"main": {"temp": 18.5}, "weather": [{"description": "clear"}], ...}
+   ↓
+3. utils.py TRANSFORMS the messy API response
+   → Converts to: {"temperature": 18.5, "description": "clear", ...}
+   ↓
+4. models.py stores the CLEAN data in database
+   ↓
+5. view_data.py READS from database to display it
+
+---------------------------------------------------
+
+utils.py transforms data going INTO the database:
+
+Input: Messy API response {"main": {"temp": 18.5}, ...}
+Output: Clean dict {"temperature": 18.5, ...}
+
+view_data.py reads data coming OUT OF the database:
+
+Input: WeatherRecord objects (already clean!)
+Output: Formatted display strings
+
+---------------------------------------------------
+
+SQLAlchemy is an ORM (Object-Relational Mapper):
+
+Converts database rows → Python objects
+Converts Python objects → database rows
+Data lives in memory as Python objects
+
+Your record_to_dict() function:
+
+Converts Python objects → dictionaries
+Then json.dump() converts dictionaries → text/JSON
+Data becomes portable and shareable
+
+
+
+    SQLAlchemy	                              JSON Export
+Stores data in database (binary)	    Stores data as text files
+Returns Python objects	                Returns strings/text
+For Python code only	                For any language/system
+Not human-readable	                    Human-readable
+Can't send over network easily	        Perfect for APIs/web
+
+
+Use SQLAlchemy when:
+
+Working within Python
+Need to query/filter/update data
+Want object-oriented access
+
+Use JSON export when:
+
+Sending data to a web frontend
+Creating REST APIs
+Backing up data
+Sharing data with non-Python systems

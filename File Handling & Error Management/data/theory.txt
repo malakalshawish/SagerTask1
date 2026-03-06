@@ -1,0 +1,65 @@
+CSV: comma separated value.
+csv can be used to store tabular data and exchanging structured data between apps, like spreadsheets and databases.
+csv.reader class to read data in a structured format.
+with statement to ensure proper handling of file resources, automatically closing the file after operations are complete.
+a header row in a CSV file contains column names, which can be used to access data by column name instead of index.
+csv.writer class writes data to a csv file. converts user data into delimited strings before writing to file.
+csv.DictWriter class allows writing a dictionary to a csv file. it maps dictionary keys to field names.
+pandas library provides powerful data manipulation and analysis tools, including reading/writing CSV files, 
+handling missing data, and performing complex operations on dataframes. It simplifies working with structured data and is widely used in data science and analysis tasks.
+
+Basic read in pandas:
+import pandas as pd
+df = pd.read_csv("passwords.csv")
+treats first row as header by default
+df: Data Frame, a table-like object
+
+Basic write in pandas:
+df.to_csv("report.csv", index=False)
+takes df columns and writes them as the first row by default 
+
+Appending to a csv:
+import os
+import pandas as pd
+
+new_df = pd.DataFrame([{"user": "omar", "password": "Abcdef12!"}])
+
+file_path = "passwords.csv"
+write_header = (not os.path.exists(file_path)) or os.path.getsize(file_path) == 0
+
+new_df.to_csv(file_path, mode="a", header=write_header, index=False)
+
+read -> transform -> write pipeline:
+import pandas as pd
+
+df = pd.read_csv("passwords.csv")
+
+df["score"] = df["password"].apply(lambda pw: len(str(pw)))  # example transformation
+
+df.to_csv("output.csv", index=False)
+
+
+Pandas read csv into an object that can be filtered/sorted/transformed
+
+how are these different from built-in exceptions?
+These custom exceptions are specific to the context of the log summary script, providing more meaningful 
+error messages and allowing for more precise error handling. Built-in exceptions are more general and may
+not convey the specific nature of the error in the context of our application. By defining custom exceptions, 
+we can improve the readability and maintainability of our code, as well as provide clearer feedback to users 
+or developers when something goes wrong.
+
+how are they different from try/except blocks?
+Custom exceptions are specific error types that we define to represent particular error conditions in our code.
+Try/except blocks are used to handle exceptions (including custom ones) when they occur.
+In other words, custom exceptions are the types of errors we can raise and catch, 
+while try/except blocks are the mechanism we use to handle those errors when they occur in our code. 
+Custom exceptions can be raised within try blocks, and we can catch them in except blocks to handle specific #
+error conditions gracefully.
+
+how does it know what "expected" is?
+The "expected" format is determined by the logic in the summarize function, 
+which checks for the presence of " INFO ", " WARN ", or " ERROR " in each log line. 
+If a line does not contain any of these substrings, it is considered invalid according to the criteria 
+defined in the code. The InvalidLogLineError is raised when a line fails this validation, indicating that 
+it does not meet the expected format for log lines in this context.
+

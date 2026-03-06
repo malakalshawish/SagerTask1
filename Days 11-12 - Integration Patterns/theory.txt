@@ -1,0 +1,53 @@
+Ascyncio is a library that lets your code do multiple things at once without waiting around. 
+
+The problem it solves                                                                                                                                                 
+
+  Normal Python code is synchronous — it does one thing at a time, in order:
+
+  response1 = requests.get("https://api1.com")  # wait 2 seconds...
+  response2 = requests.get("https://api2.com")  # wait 2 seconds...
+  response3 = requests.get("https://api3.com")  # wait 2 seconds...
+  # Total: 6 seconds
+
+  Each request blocks — your code just sits there waiting for the server to respond before moving to the next line.
+
+  ---
+  What asyncio does
+
+  It lets your code start all three requests at once and wait for them together:
+
+  import asyncio
+  import aiohttp
+
+  async def fetch_all():
+      async with aiohttp.ClientSession() as session:
+          task1 = session.get("https://api1.com")  # start request 1
+          task2 = session.get("https://api2.com")  # start request 2
+          task3 = session.get("https://api3.com")  # start request 3
+
+          results = await asyncio.gather(task1, task2, task3)  # wait for ALL
+          # Total: ~2 seconds (they ran at the same time)
+
+  6 seconds → 2 seconds. Same results, less waiting.
+
+await guarantees fetch_user() finishes before fetch_posts() starts. It works exactly like normal synchronous code in this case.
+
+The magic happens when you have independent tasks. You only run things concurrently when they don't depend on each other
+
+ ┌──────────────────────────────┬────────────────────────────────┐
+  │          Situation           │           What to do           │
+  ├──────────────────────────────┼────────────────────────────────┤
+  │ Task B depends on Task A     │ await them one after another   │
+  ├──────────────────────────────┼────────────────────────────────┤
+  │ Task A and B are independent │ asyncio.gather() them together │
+  └──────────────────────────────┴────────────────────────────────┘
+
+  ┌─────────────────┬─────────────────────────────────────────────┬───────────────────────────────────────────┐
+  │      Type       │                How it works                 │                 Good for                  │
+  ├─────────────────┼─────────────────────────────────────────────┼───────────────────────────────────────────┤
+  │ asyncio         │ One thread, switches tasks during wait time │ Network calls, file I/O, database queries │
+  ├─────────────────┼─────────────────────────────────────────────┼───────────────────────────────────────────┤
+  │ threading       │ Multiple threads, OS switches between them  │ Mixed I/O and light CPU work              │
+  ├─────────────────┼─────────────────────────────────────────────┼───────────────────────────────────────────┤
+  │ multiprocessing │ Multiple CPUs, true parallelism             │ Heavy CPU work (math, image processing)   │
+  └─────────────────┴─────────────────────────────────────────────┴───────────────────────────────────────────┘

@@ -1,0 +1,130 @@
+
+Lists vs tuples: Lists are mutable, meaning they can be changed after they are created. 
+
+Tuples are immutable, meaning they cannot be changed after they are created.
+
+Sets: Sets are unordered collections of unique elements. They are mutable, meaning they can be changed after they are created.
+
+Dictionaries: Dictionaries are unordered collections of key-value pairs. They are mutable, meaning they can be changed after they are created.
+
+Iteration: You can iterate over lists, tuples, sets, and dictionaries using for loops.
+
+Comprehensions: Comprehensions are a concise way to create lists, sets, and dictionaries. They consist of brackets containing an expression followed by a for clause, then zero or more for or if clauses.
+
+
+CRUD operations: Create, Read, Update, Delete
+--List CRUD: holds items in order.
+create:
+history = []
+history.append("calc 10+5")   # add one item
+history.extend(["a", "b"])    # add many
+
+read:
+history[0]        # first item
+for item in history:
+    print(item)   # iterate through all
+
+update:
+history[0] = "calc 10+6"      # replace item at index
+
+delete:
+history.pop(0)     # delete by index
+history.remove("a")# delete by value
+history.clear()    # delete all
+
+
+--Dictionary CRUD: maps keys -> values
+create:
+user = {}
+user["name"] = "Ali"
+user["age"] = 20
+
+read:
+user["name"]          # direct access (KeyError if missing)
+user.get("name")      # safe access (returns None if missing)
+for k, v in user.items():
+    print(k, v)
+
+update:
+user["age"] = 21      # overwrite existing key
+user.update({"age": 22, "city": "Amman"})
+
+delete:
+del user["city"]
+user.pop("age")       # removes and returns the value
+user.clear()
+
+--Set CRUD: stores unique values 
+create:
+ops = set()
+ops.add("+")
+ops.update(["-", "*"])
+
+read:
+"+" in ops
+for op in ops:
+    print(op)
+
+update:
+ops.discard("+")
+ops.add("/")
+
+delete:
+ops.remove("/")   # error if missing
+ops.discard("/")  # safe if missing
+ops.clear()
+
+
+
+--*args / **kwargs
+let a function accept a flexible number of arguments
+*args = extra positional arguments → collected into a tuple
+**kwargs = extra keyword arguments → collected into a dict
+
+nums = (1, 2, 3)
+f(*nums)  # same as f(1, 2, 3)
+
+opts = {"b": 20, "c": 30}
+f(10, **opts)  # same as f(10, b=20, c=30)
+
+
+--Lambda functions
+small anonymous function written in one expression 
+lambda x: x * 2
+same as:
+def double(x):
+    return x * 2
+
+they return the value of the expression automatically
+usually used when passing a function into something like sorted, map, filter
+
+-sorted():
+rows = [{"user": "ali", "score": 2}, {"user": "sara", "score": 5}]
+rows_sorted = sorted(rows, key=lambda r: r["score"], reverse=True)
+
+-map()
+nums = [1, 2, 3]
+doubles = list(map(lambda x: x * 2, nums))  # [2, 4, 6]
+
+-filter()
+nums = [1, 2, 3, 4]
+evens = list(filter(lambda x: x % 2 == 0, nums))  # [2, 4]
+
+-enumerate()
+items = ["a", "b", "c"]
+for i, item in enumerate(items, start=1):
+    print(i, item)
+
+-zip()
+users = ["ali", "sara"]
+passwords = ["abc", "Abc123!"]
+
+for u, p in zip(users, passwords):
+    print(u, p)
+
+If the logic is:
+	•	more than one line
+	•	reused in multiple places
+	•	needs clear naming
+do not use Lambda
+

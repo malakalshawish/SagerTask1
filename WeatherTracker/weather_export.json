@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "city": "Amman",
+    "temperature": 8.05,
+    "feels_like": 6.11,
+    "humidity": 61,
+    "description": "overcast clouds",
+    "wind_speed": 3.09,
+    "timestamp": "2026-03-07T00:19:42"
+  },
+  {
+    "id": 2,
+    "city": "Dubai",
+    "temperature": 21.82,
+    "feels_like": 21.49,
+    "humidity": 55,
+    "description": "overcast clouds",
+    "wind_speed": 3.64,
+    "timestamp": "2026-03-07T00:20:55"
+  }
+]
