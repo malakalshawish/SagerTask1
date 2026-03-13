@@ -60,3 +60,39 @@ Sending data to a web frontend
 Creating REST APIs
 Backing up data
 Sharing data with non-Python systems
+
+
+------------------------------------------------------------
+New oop code
+
+S - Single Responsibility Principle
+   OpenWeatherClient - ONLY handles API calls
+   SQLAlchemyRepository - ONLY handles database
+   WeatherService - ONLY orchestrates workflow
+Each class has ONE job!
+
+O - Open/Closed Principle
+   Want a different weather API? Create new class implementing the interface
+   Want PostgreSQL? Create new repository class
+   No need to modify existing code!
+
+L - Liskov Substitution Principle
+   Any implementation of InterfaceWeatherAPIClient works the same way   
+   Can swap OpenWeatherClient for WeatherAPIClient seamlessly
+
+I - Interface Segregation Principle
+   Didn't force all repositories to implement create_table()
+   Only common methods in the interface
+   Specific methods stay in implementations
+
+D - Dependency Inversion Principle
+   WeatherService depends on interfaces, not concrete classes
+   Dependencies are injected from main_oop.py
+   Easy to test and swap implementations
+
+
+Interfaces = Contracts - Guarantee all implementations have the same methods
+Dependency Injection - Pass dependencies in, don't create them inside
+Separation of Concerns - Each class does ONE thing well
+Flexibility - Easy to swap, test, and extend
+Maintainability - Changes are isolated, won't break other parts
