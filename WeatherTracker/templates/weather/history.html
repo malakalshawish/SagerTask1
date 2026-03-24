@@ -1,0 +1,42 @@
+{% extends "weather/base.html" %}
+
+{% block title %}History - Weather Tracker{% endblock %}
+
+{% block content %}
+<div class="history">
+    <h1>Weather History</h1>
+
+    {% if records %}
+    <table class="records-table">
+        <thead>
+            <tr>
+                <th>City</th>
+                <th>Temperature</th>
+                <th>Description</th>
+                <th>Humidity</th>
+                <th>Wind</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in records %}
+            <tr>
+                <td>{{ record.city }}</td>
+                <td>{{ record.temperature }}°C</td>
+                <td>{{ record.description }}</td>
+                <td>{{ record.humidity }}%</td>
+                <td>{{ record.wind_speed }} m/s</td>
+                <td>{{ record.timestamp }}</td>
+                <td>
+                    <a href="{% url 'weather:detail' city=record.city %}">View</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="no-data">No weather records yet. Search for a city to get started!</p>
+    {% endif %}
+</div>
+{% endblock %}

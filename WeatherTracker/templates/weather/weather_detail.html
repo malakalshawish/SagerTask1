@@ -1,0 +1,42 @@
+{% extends "weather/base.html" %}
+
+{% block title %}{{ city }} - Weather Tracker{% endblock %}
+
+{% block content %}
+<div class="weather-detail">
+    <h1>Weather in {{ city }}</h1>
+
+    {% if records %}
+        {% for record in records %}
+        <div class="weather-card">
+            <div class="weather-main">
+                <h2>{{ record.temperature }}°C</h2>
+                <p class="description">{{ record.description }}</p>
+            </div>
+            <div class="weather-info">
+                <div class="info-item">
+                    <span class="label">Feels Like</span>
+                    <span class="value">{{ record.feels_like }}°C</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Humidity</span>
+                    <span class="value">{{ record.humidity }}%</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Wind Speed</span>
+                    <span class="value">{{ record.wind_speed }} m/s</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Recorded</span>
+                    <span class="value">{{ record.timestamp }}</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="no-data">No weather records found for {{ city }}.</p>
+    {% endif %}
+
+    <a href="{% url 'weather:index' %}" class="back-link">Search another city</a>
+</div>
+{% endblock %}

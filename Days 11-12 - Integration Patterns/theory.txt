@@ -34,7 +34,7 @@ await guarantees fetch_user() finishes before fetch_posts() starts. It works exa
 
 The magic happens when you have independent tasks. You only run things concurrently when they don't depend on each other
 
- ┌──────────────────────────────┬────────────────────────────────┐
+  ┌──────────────────────────────┬────────────────────────────────┐
   │          Situation           │           What to do           │
   ├──────────────────────────────┼────────────────────────────────┤
   │ Task B depends on Task A     │ await them one after another   │
